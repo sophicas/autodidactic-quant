@@ -2,8 +2,6 @@
 <title id="title">Autodidactic Quant functional hierarchy</title>
 <desc id="desc">The user sets the mandate. The Research Director coordinates four overlapping teams around a shared knowledge base. Read clockwise from discovery through experiments and review to paper operations. Review can block a claim or pause a paper run.</desc>
 <rect x="0" y="0" width="1600" height="2120" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="55" y="58" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#52687D">AUTODIDACTIC QUANT     /     RESEARCH DESIGN</text>
-<text x="1320" y="58" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#52687D">PAPER ONLY</text>
 <text x="52" y="123" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="49" font-weight="700" fill="#142F49">Quantitative research workflow</text>
 <polyline points="54,150 1546,150" fill="none" stroke="#ADBCCA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="256" y="357" width="864" height="408" fill="#1B63BA" fill-opacity="0.095" stroke="#1B63BA" stroke-width="3"/>
