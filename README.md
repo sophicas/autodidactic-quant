@@ -2,7 +2,7 @@
 
 Autodidactic Quant is a Python toolkit and operating guide for systematic research. It helps a small research team frame quant questions, check data and timing, design and validate experiments, simulate markets, assess portfolio risk, and retain reviewed research history. It supports research and paper trading; live trading is outside its scope.
 
-![Quant workflow diagram](references/diagrams/quant-flow.svg)
+![Quant workflow diagram](https://raw.githubusercontent.com/sophicas/autodidactic-quant/5f10bbb124a2bd2a2c26689e201cb71fa12f0845/references/diagrams/quant-flow.svg)
 
 ## Research workflow
 
