@@ -1,0 +1,943 @@
+[tools.asof_versions]
+name = "asof_versions"
+role = "DE"
+relevant_roles = ["DE"]
+domain = "data"
+trigger = "Select versions available before each decision"
+input_fields = ["observations", "decision_time", "decisions", "expected_keys", "calendar", "policy", "artifact_locator", "decision_seq", "allow_tie_order"]
+required_fields = ["observations"]
+function = "scripts.data.asof_versions:asof_versions"
+description = "Select point-in-time observation vintages using parameterized SQLite ranking, cancellation checks, and explicit session gaps. Observations need event_key, session_id, revision, value, ready_time and matching instrument, venue and field. Supply decision_time and expected_keys or decisions with these fields. Use ISO timestamps with offsets. Ties require explicit sequence order."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:asof_versions"]
+
+[tools.qr_rule_cases]
+name = "qr_rule_cases"
+role = "QR"
+relevant_roles = ["QR"]
+domain = "research"
+trigger = "Check targets and earliest eligible fills"
+input_fields = ["rule", "calendar", "observations", "initial_holdings", "prior_target", "working_quantity", "working_state_uncertain", "cash", "actual_cases", "artifact_locator", "proposed_fills"]
+required_fields = ["calendar", "observations"]
+function = "scripts.research.qr_rule_cases:qr_rule_cases"
+description = "Reconstruct expected signals, targets, and earliest tradable fills for daily and weekly schedules with explicit gap handling. Supply calendar rows with session_id, date, status, open_time, decision_time and evaluate. Give preselected session prices or dated observations with ready_time. Set rule.lookback, target_quantity, schedule daily or weekly."
+markets = ["EQUITIES"]
+horizons = ["daily", "weekly"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qr_rule_cases"]
+
+[tools.qd_fill_model]
+name = "qd_fill_model"
+role = "QD"
+relevant_roles = ["QD"]
+domain = "execution"
+trigger = "Simulate orders on tradable events"
+input_fields = ["intent", "events", "expected_parent", "available_cash", "fee_rate", "lot_size", "latency_seconds", "endpoint_mark", "artifact_locator"]
+required_fields = ["intent", "events"]
+function = "scripts.execution.qd_fill_model:qd_fill_model"
+description = "Simulate fills against tradable events after decision cutoff, enforcing lot sizing, price limits, affordability, and parent freshness. Intent needs signed_quantity, decision_time and decision_price. Supply chronological events with event_id, timestamp and price. Fees are decimal rates. Check residual quantities."
+markets = ["EQUITIES"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qd_fill_model"]
+
+[tools.qd_ledger_check]
+name = "qd_ledger_check"
+role = "QD"
+relevant_roles = ["QD"]
+domain = "execution"
+trigger = "Rebuild positions, fees and cash"
+input_fields = ["opening_cash", "opening_holdings", "allow_short", "allow_negative_cash", "currency", "fee_rate", "executions", "cash_flows", "marks", "simulator_balances", "expected_parent_ids", "expected_parent", "artifact_locator", "terminal_mark_price"]
+required_fields = ["opening_cash", "executions"]
+function = "scripts.execution.qd_ledger_check:qd_ledger_check"
+description = "One-equity ledger. Supply execution_id, timestamp, signed_quantity and price, signed cash flows and terminal_mark_price for open holdings. Holdings and cash must be nonnegative at opening and after each event. Standalone arithmetic allows exceptions only with the corresponding boolean allow_short or allow_negative_cash set to true. Replay stays long-or-flat."
+markets = ["EQUITIES"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qd_ledger_check"]
+
+[tools.pra_timing_chain]
+name = "pra_timing_chain"
+role = "PRA"
+relevant_roles = ["PRA", "DE", "QR"]
+domain = "reporting"
+trigger = "Check ordered timezone-aware report stage timestamps."
+input_fields = ["stages", "required_stages", "artifact_locator"]
+required_fields = ["stages"]
+function = "scripts.reporting.report:pra_timing_chain"
+description = "Validate aware timestamps for readiness, fit_cutoff and issuance (or caller-defined required stages). Reversed or missing stages fail closed. The result is structural only and does not certify historical data availability."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:pra_timing_chain"]
+
+[tools.final_report]
+name = "final_report"
+role = "PRA"
+relevant_roles = ["PRA"]
+domain = "reporting"
+trigger = "Close out a study or report released results, including failures"
+input_fields = ["title", "version", "evidence", "verdict", "summary", "uncertainty", "limitations", "holds", "source", "schedule", "returns", "frequency", "dates", "benchmark_returns", "gross_returns", "cash_returns", "mar", "window", "charts", "add_charts", "chart_notes", "confidence", "metrics", "data", "panels", "market", "horizon"]
+required_fields = ["title", "version", "evidence", "verdict", "summary", "uncertainty", "limitations", "holds"]
+function = "scripts.reporting.report:final_report"
+description = "Write --html FILE. Use --source performance/replay, aligned returns or narrative. --confidence FILE loads released qr_paired_periods results. Use distinct --add-panels files or add_charts. Use charts for an exact list. Requested rolling charts require a full integer window of 2 to N returns (default 20). See references/roles/performance-reporting-analyst/RUNBOOK.md."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:final_report"]
+
+[tools.performance]
+name = "performance"
+role = "shared"
+relevant_roles = ["QR", "QD", "MV", "PM", "RM", "shared"]
+domain = "core"
+trigger = "Measure net returns, risk and drawdown"
+input_fields = ["valuations", "returns", "opening_equity", "initial_capital", "executions", "cash_returns", "benchmark_returns", "mar", "elapsed_years", "frequency", "currency", "artifact_locator"]
+required_fields = []
+function = "scripts.core.performance:performance"
+description = "Compute exact path return, volatility, native Sharpe, maximum drawdown with recovery, conditional ratios, and turnover. Use decimal returns or ordered valuations with equity, external_flow and flow_timing start or end. Align cash_returns with return intervals. Only supply elapsed_years for a measured complete span."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:performance"]
+
+[tools.mv_reference_ledger]
+name = "mv_reference_ledger"
+role = "MV"
+relevant_roles = ["MV"]
+domain = "validation"
+trigger = "Reconstruct and compare the submitted ledger"
+input_fields = ["opening_cash", "opening_holdings", "allow_short", "allow_negative_cash", "currency", "fee_rate", "executions", "cash_flows", "qd_ledger", "mark_price", "expected_parent", "artifact_locator", "tolerance"]
+required_fields = ["opening_cash", "executions", "qd_ledger"]
+function = "scripts.validation.mv_reference_ledger:mv_reference_ledger"
+description = "Independently verify one equity against a complete qd_ledger using raw execution_id, timestamp, signed_quantity, price and mark_price for open holdings. Holdings and cash must be nonnegative at opening and after each event. Standalone arithmetic permits exceptions only with explicit boolean allow_short or allow_negative_cash respectively."
+markets = ["EQUITIES"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:mv_reference_ledger"]
+
+[tools.handoff_check]
+name = "handoff_check"
+role = "shared"
+relevant_roles = ["RD", "RA", "DE", "QR", "QD", "MV", "PM", "RM", "shared"]
+domain = "core"
+trigger = "Verify receipt, parent versions and holds"
+input_fields = ["receipt", "expected", "artifact_locator"]
+required_fields = ["receipt"]
+function = "scripts.core.handoff_check:handoff_check"
+description = "Receipt needs question_id, owner, recipient, version, intended_use and artifact_locator. A versioned transfer adds purpose (brief, data, experiment or portfolio), scope_record, parents and open holds. Expected pins matching purpose, scope_record, intended_use (research, replay or paper) and current_versions. Structural check only."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:handoff_check"]
+
+[tools.session_coverage]
+name = "session_coverage"
+role = "DE"
+relevant_roles = ["DE"]
+domain = "data"
+trigger = "Reconcile expected vs received keys and cross-venue legs."
+input_fields = ["expected_keys", "received", "cutoff_time", "pairs", "lookbacks", "feed_receipts", "artifact_locator"]
+required_fields = ["expected_keys", "received"]
+function = "scripts.data.checks:session_coverage"
+description = "Units: seconds for age. expected_keys: list[str|{key:str}] (unique, non-empty). received: list[str|{key:str,value?:any}]. Optional pairs: list[{pair_id:str,legs:[{leg:str,ready_time:ISO-8601}]}] with aware cutoff_time; lookbacks: dict[str,list[str]]. Optional feed_receipts reconcile {feed_id,expected_keys,received_keys,exclusions:[{key,reason}]}. Uses in-memory SQLite; classifies duplicates as replay vs conflict and fails closed on conflicts or missing/exclusion-mismatched keys."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:session_coverage"]
+
+[tools.de_quality]
+name = "de_quality"
+role = "DE"
+relevant_roles = ["DE"]
+domain = "data"
+trigger = "Check availability, freshness, gaps, and raw MAD outliers."
+input_fields = ["expected_required", "missing_required", "availability_series", "event_time", "receipt_time", "cutoff_time", "max_age_seconds", "prior_values", "value", "mad_threshold", "abs_threshold", "artifact_locator"]
+required_fields = ["expected_required"]
+function = "scripts.data.checks:de_quality"
+description = "Units: ratio for missing_rate, seconds for age_seconds and delivery_lag_seconds. expected_required: int>0; missing_required: int>=0; availability_series: list[bool]. Timestamps must be aware ISO-8601; max_age_seconds is inclusive. Outlier score = 0.67449*(value-median)/MAD over prior_values: list[number]; MAD=0 yields outlier_status=undefined; flags without erasing."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:de_quality"]
+
+[tools.pit_regression]
+name = "pit_regression"
+role = "DE"
+relevant_roles = ["DE"]
+domain = "data"
+trigger = "Verify PIT vintage selection and replay against expected."
+input_fields = ["decision_time", "warmup_count", "observations", "expected", "actual", "tolerances", "artifact_locator"]
+required_fields = ["decision_time", "observations", "expected"]
+function = "scripts.data.checks:pit_regression"
+description = "Units: tolerances {abs?:number,rel?:number}. decision_time: aware ISO-8601. observations: list[{key:str,available_time:ISO-8601,value:any,revision?:int,is_recoverable?:bool}]. expected: dict[str,any]; optional actual: dict[str,any]. Selects highest revision with available_time<=decision_time; fails closed on unrecoverable vintages, insufficient warmup, or leakage."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:pit_regression"]
+
+[tools.action_reconcile]
+name = "action_reconcile"
+role = "DE"
+relevant_roles = ["DE"]
+domain = "data"
+trigger = "Reconcile splits, distributions, payments, and delistings."
+input_fields = ["initial_shares", "initial_price", "initial_cash", "actions", "reported_total", "precision", "artifact_locator"]
+required_fields = ["initial_shares", "initial_price", "actions"]
+function = "scripts.data.checks:action_reconcile"
+description = "Units: Decimal at precision (default 8). actions: list[{type:'split'|'distribution'|'payment'|'symbol_change'|'delisting',effective_time:ISO-8601,ratio?:num,amount_per_share?:num,tax_rate?:num,payment_amount?:num,new_price?:num,terms_matched?:bool}]. Fails closed on payment>receivable (duplicate income), unmatched delisting, or reported_total mismatch."
+markets = ["EQUITIES"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:action_reconcile"]
+
+[tools.de_release_receipt]
+name = "de_release_receipt"
+role = "DE"
+relevant_roles = ["DE", "QR"]
+domain = "data"
+trigger = "Freeze release and decision clocks."
+input_fields = ["release_id", "available_at", "decision_cutoff", "source_receipts", "artifact_locator"]
+required_fields = ["release_id", "available_at", "decision_cutoff"]
+function = "scripts.data.release:de_release_receipt"
+description = "Bind one timezone-aware release timestamp to a separately predeclared decision cutoff and dated source receipts. Rejects late, missing or invalid source evidence. It does not certify that absent historical vintages existed."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:de_release_receipt"]
+
+[tools.release_delta]
+name = "release_delta"
+role = "DE"
+relevant_roles = ["DE"]
+domain = "data"
+trigger = "Compare two data releases and affected decision cutoffs."
+input_fields = ["prior_release", "current_release", "decisions", "schema_fields", "artifact_locator"]
+required_fields = ["prior_release", "current_release"]
+function = "scripts.data.checks:release_delta"
+description = "Units: utc_micros for readiness. prior_release and current_release: list[{obs_key:str,version_id:str,value?:any,unit?:str,readiness_time:ISO-8601}]. Optional decisions: list[{decision_id:str,cutoff_time:ISO-8601}]; schema_fields: list[str]. Uses in-memory SQLite null-aware IS NOT comparison; missing prior_release returns insufficient."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:release_delta"]
+
+[tools.calendar_plan]
+name = "calendar_plan"
+role = "shared"
+relevant_roles = ["DE", "QR", "QD", "MV", "RM"]
+domain = "core"
+trigger = "Enforce aware clocks, bar buckets, ties, and label purges."
+input_fields = ["cutoff_time", "events", "interval_minutes", "fit_origin", "labels", "decision_dates", "valuation_dates", "artifact_locator"]
+required_fields = ["cutoff_time", "events"]
+function = "scripts.data.shared_ops:calendar_plan"
+description = "Units: minutes for interval_minutes (>0). cutoff_time and fit_origin: aware ISO-8601. events: list[{id:str,time:ISO-8601,kind?:str,sequence?:int}]. labels: list[{id:str,outcome_time:ISO-8601}]. Left-closed [t,t+dt) bucketing; rejects naive timestamps and unordered UTC ties; purges labels with outcome_time>fit_origin. Each event can supply ready_time, arrival_time and sequence. Untimed ties with the cutoff are blocked. Intervals use minutes and UTC epoch boundaries."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:calendar_plan"]
+
+[tools.sample_audit]
+name = "sample_audit"
+role = "shared"
+relevant_roles = ["DE", "QR", "QD", "MV", "RM"]
+domain = "core"
+trigger = "Audit usable sample rows, mature origins, and fresh OOS."
+input_fields = ["raw_rows", "warmup_rows", "unmatched_rows", "immature_rows", "duplicate_rows", "prior_exposure_rows", "seen_in_selection", "evidence_use", "price_count", "signal_window", "outcome_horizon", "artifact_locator", "independent_units", "required_units"]
+required_fields = ["raw_rows"]
+function = "scripts.data.shared_ops:sample_audit"
+description = "Count rows after disjoint warmup, unmatched, duplicate, immature and prior-exposure exclusions. Optional mature_origins = max(0, price_count - signal_window - outcome_horizon + 1). Compare independent_units with the frozen required_units. Only the custodian can match protected observation IDs against exposure history."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:sample_audit"]
+
+[tools.manifest]
+name = "manifest"
+role = "shared"
+relevant_roles = ["RD", "RA", "DE", "QR", "QD", "MV", "PM", "RM", "shared"]
+domain = "core"
+trigger = "Fingerprint source, artifacts and parents."
+input_fields = ["request", "source_bytes", "artifacts", "parents", "authorized", "protected_keys", "artifact_locator"]
+required_fields = ["request"]
+function = "scripts.data.shared_ops:manifest"
+description = "Canonical SHA-256 of request, optional source_bytes, artifact content or [id,sha256] receipts, and parent declarations [{id,present}]. Supply protected_keys for extra redactions. A revoked flag blocks. Hashes never grant reuse."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:manifest"]
+
+[tools.test_run_receipt]
+name = "test_run_receipt"
+role = "QD"
+relevant_roles = ["QD", "MV"]
+domain = "core"
+trigger = "Pin test command and source output."
+input_fields = ["command", "python_version", "pytest_version", "passed", "tests_passed", "subtests_passed", "source_digest", "source_content", "output_digest", "output_content", "artifact_locator"]
+required_fields = ["command", "python_version", "pytest_version", "passed", "tests_passed"]
+function = "scripts.data.shared_ops:create_test_receipt"
+description = "Create a fail-closed receipt pinning the exact test command, interpreter/test versions, test and subtest counts, and optional source/output SHA-256 digests or content. A failed run is invalid."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:test_run_receipt"]
+
+[tools.evidence_slice]
+name = "evidence_slice"
+role = "shared"
+relevant_roles = ["RD", "RA", "DE", "QR", "QD", "MV", "PM", "RM", "shared"]
+domain = "core"
+trigger = "Slice visible partitions and return bounded sorted failures."
+input_fields = ["rows", "allowed_partitions", "requested_partition", "allowed_fields", "example_limit", "require_non_empty", "artifact_locator"]
+required_fields = ["rows"]
+function = "scripts.data.shared_ops:evidence_slice"
+description = "Units: integer row counts; example_limit>=1 (default 10). rows: list[{key:str,time:ISO-8601,partition?:str,passed?:bool,reason?:str,locator?:str}]. Checks allowed_partitions before counting so forbidden partitions reveal counts={}; sorts failed rows by (time, key) and sets truncated flag. Public calculator. Protected partitions require the custodian."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:evidence_slice"]
+
+[tools.impact]
+name = "impact"
+role = "shared"
+relevant_roles = ["RD", "RA", "DE", "QR", "QD", "MV", "PM", "RM", "shared"]
+domain = "core"
+trigger = "Trace parent-to-child impact, active priority, and cycles."
+input_fields = ["roots", "nodes", "artifact_locator"]
+required_fields = ["roots", "nodes"]
+function = "scripts.data.shared_ops:impact"
+description = "Units: integer node counts. roots: non-empty list[str]. nodes: dict[str,{children:list[str],owner?:str,active?:bool,present?:bool}]. Deduplicates multi-path descendants, excludes unreachable nodes, sorts active=true nodes first, and fails closed (invalid) on cycles or missing/non-present nodes."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:impact"]
+
+[tools.rd_budget]
+name = "rd_budget"
+role = "RD"
+relevant_roles = ["RD"]
+domain = "research"
+trigger = "Check resource budget, attempt counts, and worker schedule."
+input_fields = ["limits", "ledger_revision", "expected_revision", "spent", "reserve", "commitments", "attempts", "proposal", "conversions", "artifact_locator"]
+required_fields = ["limits", "ledger_revision"]
+function = "scripts.research.design:rd_budget"
+description = "Units: per-resource unit strings in limits.{res}.unit (e.g. compute_minutes). Required items: limits.{res}={limit:num|str,unit:str}; commitments=[{id:str,resource:str,amount:num|str,status?:unspent|spent|cancelled}]; attempts=[{attempt_id:str,candidate_id:str}]; proposal={resource:str,amount:num|str,unit?:str,mode?:new_research|authorised_review,jobs?:[{id:str,duration:num|str,depends_on?:[str]}],review_duration?:num|str,workers_available?:int>=1,deadline_minutes?:num|str}. Assumptions: conversions dict required on unit mismatch; no auto-allocation; rejects duplicate IDs or conflicting revisions. Use nonnegative amounts. Total spending must include spent commitments."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rd_budget"]
+
+[tools.rd_exposure]
+name = "rd_exposure"
+role = "RD"
+relevant_roles = ["RD", "MV"]
+domain = "research"
+trigger = "Audit prior study overlap and role-filtered access history."
+input_fields = ["current_study", "prior_studies", "aliases", "access_logs", "recipient_role", "artifact_locator"]
+required_fields = ["current_study", "prior_studies"]
+function = "scripts.research.design:rd_exposure"
+description = "Units: UTC ISO-8601 aware timestamps. Required items: current_study and prior_studies[*]={study_id:str,instruments:[str],window_start:iso_ts,window_end:iso_ts,label_maturity_end?:iso_ts,event_groups?:[str]}; aliases=[{alias:str,canonical_id:str,valid_from?:iso_ts,valid_to?:iso_ts}]; access_logs=[{study_id:str,actor:str,purpose:str,accessed_at:iso_ts,decision_influenced?:str,affected_selection?:bool,authorized_ref?:str}]. Assumptions: half-open [start,end) intervals; missing logs yield unknown. Return metadata only. Access records stay with the custodian."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rd_exposure"]
+
+[tools.rd_scope_diff]
+name = "rd_scope_diff"
+role = "RD"
+relevant_roles = ["RD"]
+domain = "research"
+trigger = "Compare scope versions without masking bounds or cost bases."
+input_fields = ["previous", "current", "equivalent_units", "freeze_active", "artifact_locator"]
+required_fields = ["previous", "current"]
+function = "scripts.research.design:rd_scope_diff"
+description = "Units: explicit unit tags in {value:num|str,unit:str} dicts or scalar fields. Required items: previous and current scope objects; optional equivalent_units={unit:scale_factor_num}. Assumptions: normalizes only units present in equivalent_units; preserves strict vs inclusive bounds, subtraction order, and absent/ambiguous fields; sets freeze_blocked=true when freeze_active and discrepancies exist; checks len(schedules) against candidate_allowance."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rd_scope_diff"]
+
+[tools.rd_options]
+name = "rd_options"
+role = "RD"
+relevant_roles = ["RD"]
+domain = "research"
+trigger = "Filter, price-check, and rank research options by consequence."
+input_fields = ["options", "history_check", "remaining_budget", "artifact_locator"]
+required_fields = ["options"]
+function = "scripts.research.design:rd_options"
+description = "Units: numeric cost >= 0 in option cost_unit; integer counts in history_check. Required items: options=[{id:str,decision_affected?:str,resolved?:bool,authorized?:bool,feasible_observation?:bool,cost?:num|str|null,consequence_rank?:int}]; optional history_check={price_count:int>=1,average_window:int>=1,outcome_horizon:int>=1,reserved_outcomes?:int>=0}. Assumptions: excludes resolved or unauthorized options; flags cost=null as unpriced (never zero); ranks by (-consequence_rank, cost); mature_origins = price_count - average_window - outcome_horizon + 1. Leave at least one mature development outcome."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rd_options"]
+
+[tools.ra_source_families]
+name = "ra_source_families"
+role = "RA"
+relevant_roles = ["RA"]
+domain = "research"
+trigger = "Group sources by PID, flag conflicts, and track sample reuse."
+input_fields = ["sources", "known_pids", "artifact_locator"]
+required_fields = ["sources"]
+function = "scripts.research.design:ra_source_families"
+description = "Units: dimensionless identifiers and integer counts. Required items: sources=[{source_id:str,title:str,pid?:str,edition?:str,sample_id?:str,commentary_on?:str,is_replication?:bool}]; optional known_pids=[str]. Assumptions: matches normalized persistent identifiers first, flags title/PID conflicts as unresolved, preserves distinct editions within families, flags sample_id reuse across families, and preserves replications on independent samples as new."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:ra_source_families"]
+
+[tools.ra_claim_audit]
+name = "ra_claim_audit"
+role = "RA"
+relevant_roles = ["RA"]
+domain = "research"
+trigger = "Verify claim traceability to edition, locator, and cost units."
+input_fields = ["claims", "sources", "artifact_locator"]
+required_fields = ["claims", "sources"]
+function = "scripts.research.design:ra_claim_audit"
+description = "Claims need claim_id, source_id, edition, locator, estimate, unit and label_type (reported, derived or assumed). Key sources by source_id with edition and valid_locators. For derived net results supply derived_from with gross_estimate, cost_bp and same_path=true. Use % net, bp or fraction."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:ra_claim_audit"]
+
+[tools.ra_scope_diff]
+name = "ra_scope_diff"
+role = "RA"
+relevant_roles = ["RA", "QR"]
+domain = "research"
+trigger = "Compare study and brief dimensions and classify transfer."
+input_fields = ["brief", "studies", "artifact_locator"]
+required_fields = ["brief", "studies"]
+function = "scripts.research.design:ra_scope_diff"
+description = "Compare each study_id with the brief. A direct transfer needs matched signal, market, instrument, venue, implementation, release, terms, calendar, horizon, intended_use, clock, sample, method and economics. Include contract_id and expires_at for futures/options. Unknowns or opposing signs block direct use."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:ra_scope_diff"]
+
+[tools.ra_search_delta]
+name = "ra_search_delta"
+role = "RA"
+relevant_roles = ["RA", "RD"]
+domain = "research"
+trigger = "Summarize search yield and rank cheapest decisive gap checks."
+input_fields = ["search_log", "gaps", "remaining_allowance", "artifact_locator"]
+required_fields = ["search_log", "gaps", "remaining_allowance"]
+function = "scripts.research.design:ra_search_delta"
+description = "Units: allowance and gap estimated_cost must share remaining_allowance.unit (e.g. hours). Required items: search_log=[{query_id:str,premise?:str,direction?:str,source_family?:str,is_primary?:bool,is_repeat?:bool,accessible?:bool,exclusion_reason?:str}]; gaps=[{gap_id:str,premise?:str,material?:bool,can_change_h?:bool,proposed_query?:str,estimated_cost:num|str,cost_unit?:str}]; remaining_allowance={amount:num|str,unit:str}. Assumptions: ranks actionable gaps by ascending cost; flags budget_warning and routes to RD when cheapest check exceeds allowance."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:ra_search_delta"]
+
+[tools.qr_split_audit]
+name = "qr_split_audit"
+role = "QR"
+relevant_roles = ["QR", "DE"]
+domain = "research"
+trigger = "Audit fold chronology, label maturity, and coverage keys."
+input_fields = ["folds", "rows", "scaler_fitted_on", "expected_keys", "actual_keys", "artifact_locator"]
+required_fields = ["folds", "rows"]
+function = "scripts.research.quant:qr_split_audit"
+description = "Units: UTC ISO-8601 aware timestamps. Required items: folds=[{fold_id:str,train_start:iso_ts,fit_cutoff:iso_ts,refit_completed_at:iso_ts,scoring_start:iso_ts,scoring_end:iso_ts}]; rows=[{row_id:str,fold_id?:str,partition:train|scoring|reserved,decision_time:iso_ts,feature_ready_at:iso_ts,label_start:iso_ts,label_end:iso_ts,label_known_at:iso_ts}]; optional scaler_fitted_on=[row_id], expected_keys/actual_keys=[{model:str,instrument:str,origin:iso_ts,horizon:str}]. Assumptions: fails closed on naive timestamps (next_owner=DE), forbidden scaler rows, or coverage gaps/duplicates. For multiple folds, pass scaler_fitted_on as fold ID to list of eligible training IDs."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qr_split_audit"]
+
+[tools.qr_trial_family]
+name = "qr_trial_family"
+role = "QR"
+relevant_roles = ["QR"]
+domain = "research"
+trigger = "Audit search attempts, select winner, and apply Holm control."
+input_fields = ["candidates", "attempts", "p_values", "alpha", "objective", "artifact_locator"]
+required_fields = ["candidates", "attempts"]
+function = "scripts.research.quant:qr_trial_family"
+description = "Units: dimensionless scores and p-values in [0,1]. Required items: candidates=[{candidate_id:str,fingerprint:str,dev_score:num|str,eligible?:bool,protected_score_used?:bool,undeclared_change?:bool,seed_selected_by_perf?:bool}]; attempts=[{attempt_id:str,candidate_id:str,timestamp:iso_ts,author?:str,status?:str}]; optional p_values={id:num|str} or [{id:str,p_value:num|str}], alpha=0.05, objective=min|max. Assumptions: blocks missing attempts, protected scores, or undeclared changes; applies Holm step-down adjusted p-values with running maximum."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qr_trial_family"]
+
+[tools.qr_effect_tests]
+name = "qr_effect_tests"
+role = "QR"
+relevant_roles = ["QR"]
+domain = "research"
+trigger = "Run paired HAC, rank correlation, OLS edge, or power tests."
+input_fields = ["claim_type", "differences", "candidate_returns", "baseline_returns", "lags", "null_boundary", "min_asymptotic_rows", "actuals", "baseline_preds", "candidate_preds", "loss", "clark_west", "horizons", "signals", "returns", "excess_returns", "factors", "sigma", "delta", "alpha", "power", "units", "artifact_locator", "nested_models"]
+required_fields = ["claim_type"]
+function = "scripts.research.quant:qr_effect_tests"
+description = "Units: user-supplied units dict (e.g. {effect:'bp'}). Required items by claim_type: sample_size={sigma>0,delta>0,alpha?:0.05,power?:0.80}; mean_advantage={differences or candidate/baseline_returns,lags?:0<=L<T,min_asymptotic_rows?:30}; forecast_improvement={actuals,baseline_preds,candidate_preds,loss?:squared|absolute|brier,clark_west?:bool,horizons?:[str]}; cross_sectional_signal={signals,returns}; residual_edge={excess_returns,factors:[[num]]}. Assumptions: Bartlett HAC without finite-sample multiplier; withholds asymptotics if T<min_asymptotic_rows or LRV<=0; rejects rank-deficient OLS or constant ranks. Clark-West requires nested_models=true and squared loss."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qr_effect_tests"]
+
+[tools.qr_daily_brier_ratio]
+name = "qr_daily_brier_ratio"
+role = "QR"
+relevant_roles = ["QR", "MV"]
+domain = "research"
+trigger = "Compare daily paired Brier ratios with a frozen block interval."
+input_fields = ["expected_keys", "actuals", "candidate", "baseline", "block_length", "seed", "draws", "alpha", "threshold", "max_width", "min_blocks", "dependence_evidence", "artifact_locator"]
+required_fields = ["expected_keys", "actuals", "candidate", "baseline", "block_length", "seed", "draws", "alpha", "threshold", "max_width", "min_blocks"]
+function = "scripts.research.quant:qr_daily_brier_ratio"
+description = "Units: dimensionless Brier-loss ratio. Supply ordered canonical date/target_date/target triples, exact paired actual and probability rows, and pre-outcome dependence evidence. Uses SplitMix64 seeded non-wrapping moving blocks of daily dates, exact Decimal Brier losses, equal-tail percentiles, and an activation-disabled verdict."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["daily"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qr_daily_brier_ratio"]
+
+[tools.qr_paired_blocks]
+name = "qr_paired_blocks"
+role = "QR"
+relevant_roles = ["QR"]
+domain = "research"
+trigger = "Run seeded moving-block bootstrap preserving paired outcomes."
+input_fields = ["savings", "net_improvement", "week_ids", "block_length", "draws", "seed", "alpha", "explicit_starts", "artifact_locator", "precision_verified", "min_blocks"]
+required_fields = ["savings", "net_improvement", "block_length"]
+function = "scripts.research.quant:qr_paired_blocks"
+description = "Units: matched weekly savings (capital multiples) and net_improvement (e.g. bp). Required items: savings=[num|str], net_improvement=[num|str] of equal length W, block_length=int (1<=b<W), optional week_ids=[str], draws=int>=1 (default 1000), seed=int (default 0), alpha=0.05, explicit_starts=[[int]]. Assumptions: resamples ceil(W/b) contiguous blocks of length b with shared indices across both series, truncates to W, computes Bonferroni (alpha/4, 1-alpha/4) linear-interpolated intervals, and classifies support/reject/inconclusive. Use consecutive integer week_ids. Confirmation needs verified precision, sufficient blocks and probability resolution. Explicit starts are diagnostic."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["weekly"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qr_paired_blocks"]
+
+[tools.pm_funding]
+name = "pm_funding"
+role = "PM"
+relevant_roles = ["PM"]
+domain = "portfolio"
+trigger = "Check sleeve targets, lot rounding, and settlement cash."
+input_fields = ["nav", "base_currency", "lot_rule", "cash_floor", "decision_time", "unreconciled", "positions", "cash_balances", "settlement_events", "artifact_locator", "as_of", "max_fx_age_seconds"]
+required_fields = ["nav"]
+function = "scripts.portfolio.books:pm_funding"
+description = "Use positive nav, base_currency, positions and cash_balances as scoped rows with settled_cash. Key balances by account, venue, currency, collateral_pool and settlement_account. Match signed settlement qty, price, fees, settlement_date and available_at to additional needs per instrument. Inspect funding_ok and breaches. Use market or asset_class, dated fx_time, netting_agreement_id, window, settlement_state, available_at where applicable."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:pm_funding"]
+
+[tools.pm_capacity]
+name = "pm_capacity"
+role = "PM"
+relevant_roles = ["PM"]
+domain = "portfolio"
+trigger = "Size orders by participation cap, depth, and impact costs."
+input_fields = ["orders", "currency", "artifact_locator"]
+required_fields = ["orders"]
+function = "scripts.portfolio.books:pm_capacity"
+description = "Units: shares/units and currency. orders: [{order_id:str, request_qty:num, lot_size:num, eligible_volume:num, participation_cap:frac, consumed_volume:num, depth:num, price:num, linear_value:num, market_value_traded:num, fee_rate:frac, impact_coeff:num, volatility:frac}]. Enforces floor-lot participation cap and depth; cost = a_f*|x| + b*sigma*|x|^1.5/sqrt(V). Group eligible volume by account, instrument and window. Use the same initial consumed_volume for each order in a window. Consumption is shared across accounts on the same venue by instrument, market, currency and window. Linear value is request notional. Inspect capacity_ok."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:pm_capacity"]
+
+[tools.pm_paired_books]
+name = "pm_paired_books"
+role = "PM"
+relevant_roles = ["PM"]
+domain = "portfolio"
+trigger = "Compare unchanged A and funded B paths by event_id."
+input_fields = ["book_a", "book_b", "artifact_locator", "base_currency", "funding_a", "funding_b"]
+required_fields = ["book_a", "book_b"]
+function = "scripts.portfolio.books:pm_paired_books"
+description = "Units: return fraction, turnover multiple. book_a/book_b: [{event_id:str, timestamp:ISO-aware, return|gross_return:frac, net_return:frac, cost:frac, turnover:num, fee_rate:frac, exposure:num}]. Rejects null/duplicate/unmatched event_ids; compounds returns sequentially and reports B-A differences and A-B turnover saved. Use two full funding requests for an allocation check. Otherwise measurement only."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:pm_paired_books"]
+
+[tools.pm_attribution]
+name = "pm_attribution"
+role = "PM"
+relevant_roles = ["PM"]
+domain = "portfolio"
+trigger = "Reconcile benchmark, intended, and paper return shortfalls."
+input_fields = ["benchmark_return", "intended_return", "paper_return", "benchmark_returns", "intended_returns", "paper_returns", "effects", "tolerance", "unreconciled", "artifact_locator"]
+required_fields = []
+function = "scripts.portfolio.books:pm_attribution"
+description = "Units: return fraction. Supply scalar benchmark_return, intended_return, paper_return or *_returns lists, plus effects: [{name:str, impact:frac}] and tolerance (default 0.0001). Reconciles R_p-R_b = (R_i-R_b)+(R_p-R_i) and flags QD if |residual| > tolerance."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:pm_attribution"]
+
+[tools.pm_optimise]
+name = "pm_optimise"
+role = "PM"
+relevant_roles = ["PM"]
+domain = "portfolio"
+trigger = "Solve box-constrained min-variance weights with KKT checks."
+input_fields = ["covariance", "lower_bounds", "upper_bounds", "invested_weight", "cash_floor", "nav", "fee_rate", "current_weights", "unreconciled", "artifact_locator"]
+required_fields = ["covariance"]
+function = "scripts.portfolio.books:pm_optimise"
+description = "Units: weight fraction, squared return variance. covariance: n x n symmetric PSD matrix; lower_bounds/upper_bounds: length-n lists; cash_floor: fraction; nav: num; fee_rate: frac; current_weights: length-n list. Checks Jacobi eigenvalues (>= -1e-9), feasibility, KKT stationarity, and post-fee cash floor."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:pm_optimise"]
+
+[tools.rm_paths]
+name = "rm_paths"
+role = "RM"
+relevant_roles = ["RM"]
+domain = "risk"
+trigger = "Bound reachable quantities, free cash, and gross/net weights."
+input_fields = ["capital_basis", "currency", "positions", "fills", "cash", "artifact_locator", "cash_balances", "cash_floor", "decision_time", "rates", "max_rate_age_seconds", "max_fx_age_seconds", "base_currency", "as_of", "unreconciled"]
+required_fields = ["capital_basis"]
+function = "scripts.risk.limits:rm_paths"
+description = "Report in currency. Isolate account, venue, currency, collateral_pool and settlement_account. Positions and fills also require instrument, asset_class and matching window, settlement_date where specified. cash_balances rows use settled_cash + available_credit minus unavailable_collateral, commitments, reserve and fees. Price foreign balances via rates [{currency,rate,as_of}] in reporting per native unit, decision_time and max_rate_age_seconds. Check blocked and breaches. For non-cash fills specify cash_required and supply fee_currency when different. Native balances cover fees."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rm_paths"]
+
+[tools.rm_limits]
+name = "rm_limits"
+role = "RM"
+relevant_roles = ["RM"]
+domain = "risk"
+trigger = "Outer-join rules and measurements in SQLite for exact breaches."
+input_fields = ["rules", "measurements", "artifact_locator", "decision_time"]
+required_fields = ["rules"]
+function = "scripts.risk.limits:rm_limits"
+description = "Check rule_id, operator, threshold and scope against measured numerator and positive denominator when required. Match wallet, instrument, version, unit, horizon, denominator_id and effective_from/effective_to at decision_time. Missing, expired and ambiguous matches block. Inspect limits_met."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rm_limits"]
+
+[tools.rm_exit_capacity]
+name = "rm_exit_capacity"
+role = "RM"
+relevant_roles = ["RM"]
+domain = "risk"
+trigger = "Simulate multi-session liquidation and settlement cash."
+input_fields = ["order_qty", "lot_size", "volume_unit", "sessions", "deadline_sessions", "currency", "artifact_locator"]
+required_fields = ["order_qty", "sessions"]
+function = "scripts.risk.limits:rm_exit_capacity"
+description = "Units: volume_unit must be shares or units (rejects dollars), currency. sessions: [{volume:num, participation_cap:frac, competing_demand:num, depth:num, halted:bool, executable_bid:num, midpoint:num, half_spread:num, impact_cost:num, fee:num, settlement_lag:int}]. Missing volume returns insufficient. For a paper decision provide settlement_lag for each session and prove positive settled proceeds by the deadline."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rm_exit_capacity"]
+
+[tools.rm_shocks]
+name = "rm_shocks"
+role = "RM"
+relevant_roles = ["RM"]
+domain = "risk"
+trigger = "Reprice shocks, check covariance PSD, and solve reverse stress."
+input_fields = ["starting_equity", "ending_equity", "external_flows", "costs", "positions", "factor_exposures", "factor_covariance", "reverse_stress", "currency", "artifact_locator"]
+required_fields = []
+function = "scripts.risk.limits:rm_shocks"
+description = "Units: currency loss, fraction shock. positions: [{type:linear|short_call|short_put, qty:num, multiplier:num, spot:num, shock_pct:frac, strike:num, shocked_spot:num}]. factor_covariance: symmetric PSD matrix matching factor_exposures. reverse_stress: {loss_cap:num, exposure:num}. Rejects negative eigenvalues."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rm_shocks"]
+
+[tools.rm_watch]
+name = "rm_watch"
+role = "RM"
+relevant_roles = ["RM"]
+domain = "risk"
+trigger = "Detect feed sequence gaps, stale inputs, and unclosed holds."
+input_fields = ["current_time", "last_event_time", "heartbeat_time", "freshness_limit_seconds", "sequences", "expected_start_seq", "existing_holds", "artifact_locator"]
+required_fields = ["current_time", "last_event_time", "freshness_limit_seconds"]
+function = "scripts.risk.limits:rm_watch"
+description = "Observation only. Supply current_time, last_event_time, freshness_limit_seconds and optional sequences or existing_holds. Every submitted hold remains unresolved. Inspect blocked, paused and alerts. Only a recorded PM decision can authorise restart."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rm_watch"]
+
+[tools.rm_tail]
+name = "rm_tail"
+role = "RM"
+relevant_roles = ["RM"]
+domain = "risk"
+trigger = "Compute weighted VaR/ES and exact binomial forecast backtest."
+input_fields = ["alpha", "losses", "weights", "forecasts", "artifact_locator"]
+required_fields = ["alpha"]
+function = "scripts.risk.limits:rm_tail"
+description = "Units: positive losses, weights >= 0, 0 < alpha < 1. losses: [num]; weights: [num]; forecasts: [{var:num, realised:num, es:num}]. Uses inverted CDF VaR, exact tail-mass ES, strict realised > VaR exceptions, and exact binomial upper-tail p-value. Negative weights are invalid; empty forecasts insufficient."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:rm_tail"]
+
+[tools.qd_trace_diff]
+name = "qd_trace_diff"
+role = "QD"
+relevant_roles = ["QD"]
+domain = "execution"
+trigger = "Compare baseline and candidate execution traces."
+input_fields = ["baseline", "candidate", "key_fields", "required_fields", "exact_fields", "abs_tol", "rel_tol", "expected_branches", "artifact_locator"]
+required_fields = ["baseline", "candidate"]
+function = "scripts.execution.checks:qd_trace_diff"
+description = "Compare baseline and candidate event lists (each item needs account, instrument, decision, stage, occurrence; optional branch, price, quantity). Enforces unique keys, relative order, exact identifiers/discrete units, abs_tol + rel_tol*|ref| on continuous fields, and non-absent required_fields."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qd_trace_diff"]
+
+[tools.qd_causality]
+name = "qd_causality"
+role = "QD"
+relevant_roles = ["QD"]
+domain = "execution"
+trigger = "Verify point-in-time causality and label cutoffs."
+input_fields = ["observations", "cutoffs", "training_labels", "staleness_seconds", "vintage_coverage_known", "baseline_trace", "perturbed_trace", "artifact_locator"]
+required_fields = ["observations", "cutoffs"]
+function = "scripts.execution.checks:qd_causality"
+description = "Test causal isolation across aware ISO-8601 cutoffs. observations items require id (str), instrument (str), key (str), available_at (aware ISO-8601), value, optional revision (int) and is_cancelled (bool). training_labels items require feature_time and label_available_at (aware ISO-8601). Returns insufficient if vintage_coverage_known is false."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qd_causality"]
+
+[tools.qd_working_state]
+name = "qd_working_state"
+role = "QD"
+relevant_roles = ["QD"]
+domain = "execution"
+trigger = "Reconcile target, holdings, and working order leaves."
+input_fields = ["cutoff", "target", "holdings", "orders", "simulator_filled", "local_filled", "simulator_working", "state_gap", "artifact_locator"]
+required_fields = ["cutoff", "target", "holdings", "orders"]
+function = "scripts.execution.checks:qd_working_state"
+description = "Reconcile signed share target, holdings, and order chain at aware ISO-8601 cutoff. orders items require order_id (str), side ('buy'|'sell'), quantity (>=0), filled_qty (0..quantity), status ('new'|'acked'|'partial'|'pending_cancel'|'cancelled'|'filled'|'rejected'|'replaced'), timestamp (aware ISO-8601), optional replaced_by. Fails closed on state_gap or fill mismatches."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qd_working_state"]
+
+[tools.mv_selection_audit]
+name = "mv_selection_audit"
+role = "MV"
+relevant_roles = ["MV"]
+domain = "validation"
+trigger = "Audit candidate genealogy, exposures, and selection."
+input_fields = ["brief", "candidates", "attempts", "exposure_log", "artifact_locator"]
+required_fields = ["brief", "candidates", "attempts"]
+function = "scripts.validation.audit:mv_selection_audit"
+description = "Full-outer-join candidates (candidate_id, optional rule_id) and attempts (attempt_id, candidate_id, split_id, score, optional is_retry) against brief (selected_candidate_id, selected_at aware ISO-8601, permitted_split_ids, selection_rule) and exposure_log (split_id, accessed_at aware ISO-8601). Missing exposure_log returns insufficient."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:mv_selection_audit"]
+
+[tools.mv_replay_diff]
+name = "mv_replay_diff"
+role = "MV"
+relevant_roles = ["MV"]
+domain = "validation"
+trigger = "Compare replay traces, branches, and tolerances."
+input_fields = ["baseline", "candidate", "abs_tol", "rel_tol", "required_branches", "baseline_branches", "candidate_branches", "artifact_locator"]
+required_fields = ["baseline", "candidate"]
+function = "scripts.validation.audit:mv_replay_diff"
+description = "Independently compare baseline and candidate event lists (items require path, session, sequence, id) for uniqueness, order, required branch counters, exact fields, and continuous values within abs_tol + rel_tol*|ref|."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:mv_replay_diff"]
+
+[tools.mv_paired_bounds]
+name = "mv_paired_bounds"
+role = "MV"
+relevant_roles = ["MV"]
+domain = "validation"
+trigger = "Verify paired daily-weekly vectors and draw bounds."
+input_fields = ["weekly_vectors", "daily", "weekly", "draw_indices", "turnover_draw_indices", "net_draw_indices", "index_base", "quantile_low", "quantile_high", "calendar_complete", "path_reset", "daily_starting_capital", "weekly_starting_capital", "excluded_keys", "artifact_locator"]
+required_fields = []
+function = "scripts.validation.audit:mv_paired_bounds"
+description = "Reconcile [turnover_multiples, net_bp] weekly_vectors or daily/weekly aggregates ({date, turnover, net_return}) matched by consecutive ISO week. Require a complete calendar, matching starting capital and no path reset. For quantile bounds supply identical nonempty draws across coordinates, each with N integer indices for N weeks. Integer index_base is 1 (default) or 0. Range is base through base + N - 1."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["weekly"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:mv_paired_bounds"]
+
+[tools.mv_boundary_cases]
+name = "mv_boundary_cases"
+role = "MV"
+relevant_roles = ["MV"]
+domain = "validation"
+trigger = "Evaluate decision boundary predicates on bounds."
+input_fields = ["cases", "turnover_bounds", "net_bounds", "expected", "other_checks_passed", "artifact_locator"]
+required_fields = []
+function = "scripts.validation.audit:mv_boundary_cases"
+description = "Evaluate replay boundary rules on unrounded [low, high] pairs (turnover_bounds in multiples, net_bounds in bp) or cases list ({case_id, turnover_bounds, net_bounds, expected}). Rejects missing, non-finite, or reversed bounds. Returns Supported, Inconclusive, or Rejected and failed_case_ids. Support requires a Boolean other_checks_passed=true. This checks a turnover reduction and nonnegative net benefit only."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["weekly"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:mv_boundary_cases"]
+
+[tools.mv_sharpe]
+name = "mv_sharpe"
+role = "MV"
+relevant_roles = ["MV"]
+domain = "validation"
+trigger = "Compute Sharpe, S_q, PSR, DSR, and CSCV overfitting."
+input_fields = ["returns", "sharpe", "n_obs", "skewness", "kurtosis", "benchmark", "q", "lag_correlations", "trial_sharpes", "n_trials", "trial_std", "block_matrix", "artifact_locator"]
+required_fields = []
+function = "scripts.validation.audit:mv_sharpe"
+description = "Compute per-period Sharpe S from regular excess returns (T>=2, variance>0) or precomputed (sharpe, n_obs, skewness, Pearson kurtosis), dependence-adjusted S_q (q>=2, q-1 lag_correlations in [-1,1]), PSR(benchmark), DSR (n_trials>1, trial_std>0), and optional CSCV PBO on even-block block_matrix."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:mv_sharpe"]
+
+[tools.market_replay]
+name = "market_replay"
+role = "QD"
+relevant_roles = ["QD"]
+domain = "markets"
+trigger = "Replay dated targets across instruments and wallets"
+required_fields = ["version", "base_currency", "instruments", "opening", "events"]
+input_fields = ["version", "base_currency", "instruments", "opening", "events", "max_rate_age_seconds", "max_mark_age_seconds", "final", "stop_after", "checkpoint", "checkpoint_digest", "artifact_locator"]
+function = "scripts.markets.replay:market_replay"
+description = "Replay independent dated targets on one ordered multi-market event stream. Use raw contract terms and executable liquidity. Results are historical only. Full-history validation requires the unmodified complete response and original input. For protected evaluation the custodian also pins the current DE release and cohort."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:market_replay"]
+
+[tools.mv_market_check]
+name = "mv_market_check"
+role = "MV"
+relevant_roles = ["MV"]
+domain = "validation"
+trigger = "Reconstruct a multi-market event ledger independently"
+required_fields = ["request", "candidate"]
+input_fields = ["request", "candidate", "artifact_locator"]
+function = "scripts.validation.market:mv_market_check"
+description = "Verify the original market replay request against the complete candidate response, including each ordered event and its balances."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:mv_market_check"]
+
+[tools.replay]
+name = "replay"
+role = "QD"
+relevant_roles = ["QD"]
+domain = "execution"
+trigger = "Run the single-equity daily and weekly regression"
+required_fields = ["calendar", "observations", "tradable_events", "terminal_valuation"]
+input_fields = ["calendar", "observations", "tradable_events", "terminal_valuation", "question_id", "version", "instrument", "currency", "initial_capital", "opening_holdings", "fee_rate", "lot_size", "rule", "schedules", "expected_parent", "proposed_fills", "parent_version", "handoff", "de_policy", "artifact_locator"]
+function = "scripts.core.replay:replay"
+description = "Long or flat equity, trailing mean signal, next open only. Use market_replay for dated targets or other instruments."
+markets = ["EQUITIES"]
+horizons = ["daily", "weekly"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:replay"]
+
+[tools.de_instrument_release]
+name = "de_instrument_release"
+role = "DE"
+relevant_roles = ["DE", "QR", "QD", "MV"]
+domain = "data"
+trigger = "Publish dated instrument terms and trace corrections"
+required_fields = ["scope_record", "instruments", "metadata", "available_at"]
+input_fields = ["scope_record", "instruments", "metadata", "available_at", "parent", "dependents", "artifact_locator"]
+function = "scripts.data.release:de_instrument_release"
+description = "Validate dated replay terms at scope_record.as_of. Key metadata by instrument with source_id, unit, valid_from, optional valid_to and available_at. Compare a prior manifest against dependencies with id, kind and parents to identify stale books. Expired rows require metadata.historical_only=true and valid_to or contractual expiry. No new paper orders for those IDs."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:de_instrument_release"]
+
+[tools.qd_reconcile_book]
+name = "qd_reconcile_book"
+role = "QD"
+relevant_roles = ["QD"]
+domain = "execution"
+trigger = "Compare the paper simulator with the local account book"
+required_fields = ["as_of", "simulator", "local"]
+input_fields = ["as_of", "simulator", "local", "opening", "instruments", "settlements", "artifact_locator"]
+function = "scripts.execution.reconcile:qd_reconcile_book"
+description = "Match as_of and six tables per snapshot: cash_balances, positions, orders, fills, dispositions, obligations. Key wallets by account, venue, currency, collateral_pool and settlement_account. For fills supply instruments and a pre-fill opening with as_of, cash_balances, positions, obligations. Include price, fee, signed_qty, fill_id, order_id, timestamp and late executed_at. Dated legs need obligation_id, amount, due_at and fill_id. Supply paid settlements as {obligation_id,timestamp}. See the QD runbook for FX, margin, terms and closure."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qd_reconcile_book"]
+
+[tools.qr_paired_periods]
+name = "qr_paired_periods"
+role = "QR"
+relevant_roles = ["QR"]
+domain = "research"
+trigger = "Compare paired net results on the frozen study calendar."
+input_fields = ["horizon", "paired_unit", "outcome_unit", "calendar", "candidate", "baseline", "block_length", "seed", "draws", "min_blocks", "alpha", "max_width", "threshold", "artifact_locator"]
+required_fields = ["horizon", "paired_unit", "outcome_unit", "calendar", "candidate", "baseline", "block_length", "seed", "draws", "min_blocks", "alpha", "max_width", "threshold"]
+function = "scripts.research.quant:qr_paired_periods"
+description = "Dated calendar of {id,ordinal,timestamp} in consecutive integer order. Tied timestamps need increasing sequence. Candidate and baseline each supply {id,value} rows in calendar order. Seeded moving-block interval for mean candidate minus baseline. Require min_blocks >= 2, both tails and width <= max_width in outcome_unit. Only a lower bound strictly above threshold supports improvement."
+markets = ["EQUITIES", "INDICES", "FUTURES", "OPTIONS", "CRYPTO_SPOT", "PERPETUALS", "PREDICTION", "FX"]
+horizons = ["tick", "subsecond", "minute", "intraday", "daily", "weekly", "monthly", "quarterly", "half_yearly", "yearly", "multi_year", "event"]
+input_version = 1
+output_version = 1
+required_permissions = ["compute:qr_paired_periods"]

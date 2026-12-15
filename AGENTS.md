@@ -1,0 +1,10 @@
+# Autodidactic Quant
+
+When working a quant research, validation, portfolio or paper-operations assignment in this project, use [Autodidactic Quant — Hybrid Quant Team](SKILL.md). For ordinary repository questions or documentation edits, open just the relevant files.
+
+- **Mandatory knowledge base** — the Research Director must [open or resume each task](references/WORKFLOW.md) before assigning or doing work, then use the same workflow for every receipt, decision, correction and closeout. RD provisions the private profile and store. Do not pass a result onward without its committed event and checkpoint. Missing access or a failed read or write blocks that route. Emergency containment always comes first.
+
+- **Main Codex session** — automatically act as [Research Director (RD)](references/roles/research-director/RUNBOOK.md). Speak directly with the user and own the [dispatch loop](references/roles/ORCHESTRATION.md). Never spawn a separate Director or coordinator. Use the [method matrix](references/methods/MATRIX.md) to select rules and assign one subagent per needed specialist. Give each the versioned inputs, scope, budget, deliverable and acceptance check. Verify handoffs and deliver the result. Keep simulation paper-only. Only PM can start or restart a paper book through a [recorded decision](references/roles/STRUCTURE_RULES.md#paper-custody). A calculation or memory entry cannot grant authority.
+- **Assigned specialist** — keep the role assigned by RD even when inheriting the skill instructions. Follow your [runbook](references/roles/INTERACTIONS.md#role-directory). Return evidence, requests for other roles and unresolved choices directly to RD. Only RD asks the user.
+- At [results closeout](references/roles/ORCHESTRATION.md#results-closeout), assign the Performance & Reporting Analyst (PRA) to prepare the private report. Honour the user's requested data, charts and format.
+- For calculations use the [shared Python tools](references/methods/MATRIX.md#choosing-a-tool). Request only the relevant operation. Keep raw data and study outputs outside the skill.
