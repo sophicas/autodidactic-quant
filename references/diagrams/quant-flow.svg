@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2120" viewBox="0 0 1600 2120" role="img" aria-labelledby="title desc">
+<title id="title">Autodidactic Quant functional hierarchy</title>
+<desc id="desc">The user sets the mandate. The Research Director coordinates four overlapping teams around a shared knowledge base. Read clockwise from discovery through experiments and review to paper operations. Review can block a claim or pause a paper run.</desc>
+<rect x="0" y="0" width="1600" height="2120" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="55" y="58" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#52687D">AUTODIDACTIC QUANT     /     RESEARCH DESIGN</text>
+<text x="1320" y="58" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#52687D">PAPER ONLY</text>
+<text x="52" y="123" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="49" font-weight="700" fill="#142F49">Quantitative research workflow</text>
+<polyline points="54,150 1546,150" fill="none" stroke="#ADBCCA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="256" y="357" width="864" height="408" fill="#1B63BA" fill-opacity="0.095" stroke="#1B63BA" stroke-width="3"/>
+<rect x="362" y="587" width="852" height="433" fill="#067B6B" fill-opacity="0.095" stroke="#067B6B" stroke-width="3"/>
+<rect x="240" y="909" width="846" height="301" fill="#B04025" fill-opacity="0.086" stroke="#B04025" stroke-width="3"/>
+<rect x="464" y="1234" width="872" height="769" fill="#6942A6" fill-opacity="0.095" stroke="#6942A6" stroke-width="3"/>
+<rect x="244" y="1380" width="852" height="440" fill="#B04025" fill-opacity="0.086" stroke="#B04025" stroke-width="3"/>
+<rect x="256" y="357" width="162" height="45" rx="0" fill="#1B63BA" stroke="none" stroke-width="2"/>
+<text x="337.0" y="387" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">DISCOVERY</text>
+<rect x="621" y="587" width="189" height="45" rx="0" fill="#067B6B" stroke="none" stroke-width="2"/>
+<text x="715.5" y="617" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">ENGINEERING</text>
+<rect x="240" y="909" width="264" height="45" rx="0" fill="#B04025" stroke="none" stroke-width="2"/>
+<text x="372.0" y="939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">MODEL VALIDATION</text>
+<rect x="1053" y="1234" width="266" height="45" rx="0" fill="#6942A6" stroke="none" stroke-width="2"/>
+<text x="1186.0" y="1264" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">PORTFOLIO &amp; PAPER</text>
+<rect x="244" y="1380" width="179" height="45" rx="0" fill="#B04025" stroke="none" stroke-width="2"/>
+<text x="333.5" y="1410" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">RISK REVIEW</text>
+<polyline points="61,1930 61,283 612,283" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="612,283 597.0,275.8 597.0,290.2" fill="#456076"/>
+<polyline points="1536,1964 1536,319" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1536,319 1528.8,334.0 1543.2,334.0" fill="#456076"/>
+<rect x="629.0" y="170.0" width="382.0" height="60.0" rx="30.0" fill="#FFFFFF" stroke="#142F49" stroke-width="2"/>
+<text x="820" y="208.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#142F49">User objectives and limits</text>
+<polyline points="820,230 820,249" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,249 827.2,234.0 812.8,234.0" fill="#18374C"/>
+<rect x="612.0" y="249.0" width="416.0" height="68.0" rx="5" fill="#142F49" stroke="#142F49" stroke-width="3"/>
+<text x="820" y="292.52" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Research Director</text>
+<rect x="1147.5" y="247.0" width="405.0" height="72.0" rx="5" fill="#142F49" stroke="#142F49" stroke-width="3"/>
+<text x="1350" y="291.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#FFFFFF">Research Knowledge Base</text>
+<polyline points="1028,283 1147,283" fill="none" stroke="#18374C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1147,283 1132.0,275.8 1132.0,290.2" fill="#18374C"/>
+<polygon points="1028,283 1043.0,290.2 1043.0,275.8" fill="#18374C"/>
+<polyline points="820,317 820,388" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,388 827.2,373.0 812.8,373.0" fill="#18374C"/>
+<rect x="623.0" y="388.0" width="394.0" height="68.0" rx="5" fill="#FFFFFF" stroke="#142F49" stroke-width="3"/>
+<text x="820" y="430.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#142F49">Research Analyst</text>
+<polyline points="820,456 820,493" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,493 827.2,478.0 812.8,478.0" fill="#18374C"/>
+<rect x="619.0" y="493.0" width="402.0" height="68.0" rx="34.0" fill="#FFFFFF" stroke="#142F49" stroke-width="2"/>
+<text x="820" y="535.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#142F49">Hypothesis and baseline</text>
+<polyline points="820,561 820,573 527,573 527,657" fill="none" stroke="#18374C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="527,657 534.2,642.0 519.8,642.0" fill="#18374C"/>
+<polyline points="820,573 922,573 922,657" fill="none" stroke="#18374C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="922,657 929.2,642.0 914.8,642.0" fill="#18374C"/>
+<rect x="815" y="568" width="10" height="10" rx="5" fill="#18374C" stroke="none" stroke-width="2"/>
+<rect x="398.0" y="657.0" width="258.0" height="68.0" rx="5" fill="#FFFFFF" stroke="#142F49" stroke-width="3"/>
+<text x="527" y="699.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#142F49">Data Engineer</text>
+<rect x="747.0" y="657.0" width="350.0" height="68.0" rx="5" fill="#FFFFFF" stroke="#142F49" stroke-width="3"/>
+<text x="922" y="699.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#142F49">Quantitative Researcher</text>
+<polyline points="656,691 747,691" fill="none" stroke="#18374C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="747,691 732.0,683.8 732.0,698.2" fill="#18374C"/>
+<text x="702" y="658" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#456076">Dated</text>
+<text x="702" y="680" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#456076">inputs</text>
+<polyline points="922,725 922,779 820,779 820,801" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,801 827.2,786.0 812.8,786.0" fill="#18374C"/>
+<rect x="623.0" y="801.0" width="394.0" height="68.0" rx="5" fill="#FFFFFF" stroke="#142F49" stroke-width="3"/>
+<text x="820" y="843.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#142F49">Quantitative Developer</text>
+<polyline points="820,869 820,936" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,936 827.2,921.0 812.8,921.0" fill="#18374C"/>
+<rect x="598.0" y="936.0" width="444.0" height="68.0" rx="34.0" fill="#FFFFFF" stroke="#142F49" stroke-width="2"/>
+<text x="820" y="978.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#142F49">Experiments and backtests</text>
+<polyline points="820,1004 820,1090" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,1090 827.2,1075.0 812.8,1075.0" fill="#18374C"/>
+<rect x="623.0" y="1090.0" width="394.0" height="68.0" rx="5" fill="#FFFFFF" stroke="#142F49" stroke-width="3"/>
+<text x="820" y="1132.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#142F49">Model Validator</text>
+<polyline points="623,1104 180,1104 180,691 398,691" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="398,691 383.0,683.8 383.0,698.2" fill="#456076"/>
+<text x="117" y="843" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#456076">Data</text>
+<text x="117" y="870" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#456076">issue</text>
+<polyline points="147,847 180,847" fill="none" stroke="#456076" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="623,1127 526,1127 526,835 623,835" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="623,835 608.0,827.8 608.0,842.2" fill="#456076"/>
+<text x="498" y="820" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#456076">Code defect</text>
+<polyline points="1017,1104 1160,1104 1160,691 1097,691" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1097,691 1112.0,698.2 1112.0,683.8" fill="#456076"/>
+<text x="1324" y="810" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Method issue</text>
+<polyline points="1160,803 1240,803" fill="none" stroke="#456076" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="623,1146 61,1146" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="1141" width="10" height="10" rx="5" fill="#456076" stroke="none" stroke-width="2"/>
+<text x="409" y="1181" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Rejected or inconclusive</text>
+<polyline points="1017,1125 1536,1125" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1314" y="1110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Research question answered</text>
+<rect x="1531" y="1120" width="10" height="10" rx="5" fill="#456076" stroke="none" stroke-width="2"/>
+<polyline points="1153,970 1167,970" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1042.0,970.0 1050.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1060.0,970.0 1068.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1078.0,970.0 1086.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1096.0,970.0 1104.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1114.0,970.0 1122.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,970.0 1140.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1150.0,970.0 1158.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1168.0,970.0 1176.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1186.0,970.0 1194.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1204.0,970.0 1212.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1222.0,970.0 1230.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1240.0,970.0 1248.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1258.0,970.0 1266.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1276.0,970.0 1284.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1294.0,970.0 1302.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1312.0,970.0 1320.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1330.0,970.0 1338.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1348.0,970.0 1356.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1366.0,970.0 1374.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1384.0,970.0 1392.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1402.0,970.0 1410.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1420.0,970.0 1428.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1438.0,970.0 1446.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1456.0,970.0 1464.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1474.0,970.0 1482.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1492.0,970.0 1500.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1510.0,970.0 1518.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1528.0,970.0 1536.0,970.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1531" y="965" width="10" height="10" rx="5" fill="#456076" stroke="none" stroke-width="2"/>
+<text x="1363" y="953" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Trial record</text>
+<polyline points="1017.0,1146.0 1025.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1035.0,1146.0 1043.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1053.0,1146.0 1061.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1071.0,1146.0 1079.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1089.0,1146.0 1097.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1107.0,1146.0 1115.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1125.0,1146.0 1133.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1143.0,1146.0 1151.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1161.0,1146.0 1169.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1179.0,1146.0 1187.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1197.0,1146.0 1205.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1215.0,1146.0 1223.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1233.0,1146.0 1241.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1251.0,1146.0 1259.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1269.0,1146.0 1277.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1287.0,1146.0 1295.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1305.0,1146.0 1313.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1323.0,1146.0 1331.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1341.0,1146.0 1349.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1359.0,1146.0 1367.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1377.0,1146.0 1385.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1395.0,1146.0 1403.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1413.0,1146.0 1421.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1431.0,1146.0 1439.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1449.0,1146.0 1457.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1467.0,1146.0 1475.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1485.0,1146.0 1493.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1503.0,1146.0 1511.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1521.0,1146.0 1529.0,1146.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1531" y="1141" width="10" height="10" rx="5" fill="#456076" stroke="none" stroke-width="2"/>
+<text x="1331" y="1180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Validation findings</text>
+<polyline points="820,1158 820,1269" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,1269 827.2,1254.0 812.8,1254.0" fill="#18374C"/>
+<text x="950" y="1196" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Claim supported</text>
+<rect x="623.0" y="1269.0" width="394.0" height="68.0" rx="5" fill="#FFFFFF" stroke="#142F49" stroke-width="3"/>
+<text x="820" y="1311.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#142F49">Portfolio Manager</text>
+<polyline points="820,1337 820,1410" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,1410 827.2,1395.0 812.8,1395.0" fill="#18374C"/>
+<rect x="594.0" y="1410.0" width="452.0" height="68.0" rx="34.0" fill="#FFFFFF" stroke="#142F49" stroke-width="2"/>
+<text x="820" y="1452.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600" fill="#142F49">Compare portfolios after costs</text>
+<polyline points="1046,1444 1536,1444" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1531" y="1439" width="10" height="10" rx="5" fill="#456076" stroke="none" stroke-width="2"/>
+<text x="1436" y="1427" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">No added value</text>
+<polyline points="820,1478 820,1560" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,1560 827.2,1545.0 812.8,1545.0" fill="#18374C"/>
+<text x="973" y="1528" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Proposed size</text>
+<rect x="623.0" y="1560.0" width="394.0" height="68.0" rx="5" fill="#FFFFFF" stroke="#142F49" stroke-width="3"/>
+<text x="820" y="1602.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#142F49">Risk Manager</text>
+<polyline points="623,1580 492,1580 492,1303 623,1303" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="623,1303 608.0,1295.8 608.0,1310.2" fill="#456076"/>
+<text x="391" y="1480" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Resize</text>
+<polyline points="440,1473 492,1473" fill="none" stroke="#456076" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="623,1610 61,1610" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="1605" width="10" height="10" rx="5" fill="#456076" stroke="none" stroke-width="2"/>
+<text x="352" y="1593" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#456076">Structural weakness</text>
+<path d="M820 1628V1645 M820 1698V1716" fill="none" stroke="#18374C" stroke-width="4"/>
+<polygon points="820,1645 826,1634 814,1634" fill="#18374C"/>
+<rect x="623" y="1645" width="394" height="53" rx="12" fill="#142F49"/>
+<text x="820" y="1679" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#FFFFFF">PM records start or restart</text>
+<polygon points="820,1716 826,1705 814,1705" fill="#18374C"/>
+<rect x="623.0" y="1716.0" width="394.0" height="68.0" rx="34.0" fill="#FFFFFF" stroke="#142F49" stroke-width="2"/>
+<text x="820" y="1758.84" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#142F49">QD runs approved version</text>
+<polyline points="1017.0,1594.0 1025.0,1594.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1035.0,1594.0 1043.0,1594.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1053.0,1594.0 1061.0,1594.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1071.0,1594.0 1079.0,1594.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1089.0,1594.0 1097.0,1594.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1107.0,1594.0 1115.0,1594.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1125.0,1594.0 1132.0,1594.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1594.0 1132.0,1602.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1612.0 1132.0,1620.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1630.0 1132.0,1638.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1648.0 1132.0,1656.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1666.0 1132.0,1674.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1684.0 1132.0,1692.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1702.0 1132.0,1710.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1720.0 1132.0,1728.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1738.0 1132.0,1746.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1132.0,1750.0 1124.0,1750.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1114.0,1750.0 1106.0,1750.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1096.0,1750.0 1088.0,1750.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1078.0,1750.0 1070.0,1750.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1060.0,1750.0 1052.0,1750.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1042.0,1750.0 1034.0,1750.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1024.0,1750.0 1017.0,1750.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1017,1750 1032.0,1757.2 1032.0,1742.8" fill="#456076"/>
+<text x="1215" y="1658" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Monitor</text>
+<text x="1215" y="1685" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">and pause</text>
+<polyline points="820,1784 820,1896" fill="none" stroke="#18374C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="820,1896 827.2,1881.0 812.8,1881.0" fill="#18374C"/>
+<rect x="550.0" y="1896.0" width="540.0" height="68.0" rx="34.0" fill="#FFFFFF" stroke="#142F49" stroke-width="2"/>
+<text x="820" y="1938.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600" fill="#142F49">Reconcile and attribute performance</text>
+<polyline points="1090,1926 1181,1926 1181,1769 1013,1769" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1013,1769 1028.0,1776.2 1028.0,1761.8" fill="#456076"/>
+<text x="1240" y="1849" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#456076">Continue</text>
+<polyline points="1181,1897 1181,1911" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1300,1436 1300,1452" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1078,1904 1300,1904 1300,1303 1017,1303" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1017,1303 1032.0,1310.2 1032.0,1295.8" fill="#456076"/>
+<text x="1407" y="1560" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Allocation</text>
+<text x="1407" y="1588" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">review</text>
+<polyline points="1300,1567 1342,1567" fill="none" stroke="#456076" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="550,1930 61,1930" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="310" y="1913" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">New research question</text>
+<polyline points="1086,1946 1536,1946" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1531" y="1941" width="10" height="10" rx="5" fill="#456076" stroke="none" stroke-width="2"/>
+<text x="1437" y="1930" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Retire</text>
+<polyline points="999.0,1964.0 999.0,1972.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="999.0,1982.0 1007.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1017.0,1982.0 1025.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1035.0,1982.0 1043.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1053.0,1982.0 1061.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1071.0,1982.0 1079.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1089.0,1982.0 1097.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1107.0,1982.0 1115.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1125.0,1982.0 1133.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1143.0,1982.0 1151.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1161.0,1982.0 1169.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1179.0,1982.0 1187.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1197.0,1982.0 1205.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1215.0,1982.0 1223.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1233.0,1982.0 1241.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1251.0,1982.0 1259.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1269.0,1982.0 1277.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1287.0,1982.0 1295.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1305.0,1982.0 1313.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1323.0,1982.0 1331.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1341.0,1982.0 1349.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1359.0,1982.0 1367.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1377.0,1982.0 1385.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1395.0,1982.0 1403.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1413.0,1982.0 1421.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1431.0,1982.0 1439.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1449.0,1982.0 1457.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1467.0,1982.0 1475.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1485.0,1982.0 1493.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1503.0,1982.0 1511.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1521.0,1982.0 1529.0,1982.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1536.0,1982.0 1536.0,1974.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1420" y="2018" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#456076">Paper results</text>
+<polyline points="54,2041 1546,2041" fill="none" stroke="#ADBCCA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="2067" width="52" height="31" rx="3" fill="#FFFFFF" stroke="#142F49" stroke-width="2"/>
+<text x="124" y="2090" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#142F49">Role</text>
+<rect x="246" y="2067" width="68" height="31" rx="16" fill="#FFFFFF" stroke="#142F49" stroke-width="2"/>
+<text x="331" y="2090" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#142F49">Work or output</text>
+<polyline points="550,2082 617,2082" fill="none" stroke="#18374C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="617,2082 602.0,2074.8 602.0,2089.2" fill="#18374C"/>
+<text x="635" y="2090" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#142F49">Decision or handoff</text>
+<polyline points="900.0,2082.0 908.0,2082.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="918.0,2082.0 926.0,2082.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="936.0,2082.0 944.0,2082.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="954.0,2082.0 962.0,2082.0" fill="none" stroke="#456076" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="968,2082 953.0,2074.8 953.0,2089.2" fill="#456076"/>
+<text x="986" y="2090" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#142F49">Log or monitor</text>
+<rect x="1201" y="2065" width="49" height="28" fill="#1B63BA" fill-opacity="0.095" stroke="#1B63BA" stroke-width="3"/>
+<rect x="1225" y="2075" width="49" height="28" fill="#067B6B" fill-opacity="0.095" stroke="#067B6B" stroke-width="3"/>
+<text x="1293" y="2090" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#142F49">Shared work</text>
+</svg>

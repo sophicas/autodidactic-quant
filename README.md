@@ -2,6 +2,8 @@
 
 Autodidactic Quant is a Python toolkit and operating guide for systematic research. It helps a small research team frame quant questions, check data and timing, design and validate experiments, simulate markets, assess portfolio risk, and retain reviewed research history. It supports research and paper trading; live trading is outside its scope.
 
+![Quant workflow diagram](references/diagrams/quant-flow.svg)
+
 ## Research workflow
 
 The Research Director (RD) frames the question, checks scope and prior exposure, and chooses the shortest route. For an experiment, the Research Analyst shapes a falsifiable hypothesis; Data Engineering (DE) and Quantitative Research (QR) establish usable inputs and a prespecified comparison; Quantitative Development (QD) implements it; and the Model Validator (MV) reviews the evidence. A supported trading claim may proceed to Portfolio Management (PM), with Risk Management (RM) reviewing the proposed exposure. Only a recorded PM decision can start or restart a paper book.
