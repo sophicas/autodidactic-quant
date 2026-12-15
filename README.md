@@ -8,61 +8,13 @@ Autodidactic Quant is a Python toolkit and operating guide for systematic resear
 
 The Research Director (RD) frames the question, checks scope and prior exposure, and chooses the shortest route. For an experiment, the Research Analyst shapes a falsifiable hypothesis; Data Engineering (DE) and Quantitative Research (QR) establish usable inputs and a prespecified comparison; Quantitative Development (QD) implements it; and the Model Validator (MV) reviews the evidence. A supported trading claim may proceed to Portfolio Management (PM), with Risk Management (RM) reviewing the proposed exposure. Only a recorded PM decision can start or restart a paper book.
 
-```mermaid
-flowchart TD
-    U[User objective and limits] --> RD[Research Director]
-    RD -->|Frame question and check scope, exposure, budget| RA[Research Analyst]
-    RA --> H[Hypothesis, baseline and falsifier]
-    H --> DE[Data Engineering]
-    H --> QR[Quantitative Research]
-    DE -->|Dated, usable release| QR
-    QR -->|Frozen comparison and criteria| QD[Quantitative Development]
-    QD --> EXP[Reproducible experiment]
-    EXP --> MV[Model Validation]
-    MV -->|Data defect| DE
-    MV -->|Method defect| QR
-    MV -->|Implementation defect| QD
-    MV -->|Rejected, inconclusive or research answer| RD
-    MV -->|Supported trading claim| PM[Portfolio Management]
-    PM --> CMP[Compare funded portfolios after costs]
-    CMP --> RM[Risk Management]
-    RM -->|Resize or decline| PM
-    RM -->|Clear exact proposal| PM
-    PM -->|Recorded paper decision| QD
-    QD --> PAPER[Paper-only operation]
-    QD -. Pause .-> PAPER
-    RM -. Monitor and pause .-> PAPER
-    PAPER --> RD
-```
-
-Each handoff uses independent checks, current evidence and an owner decision.
+See the [research workflow diagram](references/TEAM_GUIDE.md#orchestration) and [workflow instructions](references/WORKFLOW.md) for the canonical process.
 
 ## Research memory
 
 The private memory system keeps current task state separate from study history and reviewed reusable knowledge. RD retrieves the relevant context and restrictions before work, then records released decisions and receipts. Potential lessons are independently reviewed before reuse; withdrawals invalidate dependent material. Custody records govern paper-book authority.
 
-```mermaid
-flowchart TD
-    accTitle: How the team learns from shared study records
-    accDescr: Checkpoint working state and record released events. Independently reviewed findings and procedures can return to the next assignment. Withdrawal removes dependent material from reuse.
-    A[Nine-role research team] --> W[Working memory]
-    W --> E[Record a permitted event]
-    E --> H[(Episodic memory)]
-    H --> Q{Reusable insight?}
-    Q -->|No| K[Retain as research history]
-    Q -->|Yes| V{Independent review}
-    V -->|Rejected or pending| K
-    V -->|Verified finding| S[(Semantic memory)]
-    V -->|Verified method| P[(Procedural memory)]
-    P --> T[Reviewed checks and regression tests]
-    H -->|History on request| R[Selective retrieval]
-    S --> R
-    P --> R
-    R --> W
-    M[Corrections and maintenance] --> H
-    M --> S
-    M --> P
-```
+See the [four-kind memory architecture diagram](references/MEMORY_ARCHITECTURE.md#four-kinds-of-memory) for the canonical memory flow.
 
 Use one private store per authorized sharing group. Keep memory databases, study artifacts, raw data, and protected evaluation results outside the repository. See the [Research Workflow](references/WORKFLOW.md) and [memory architecture](references/MEMORY_ARCHITECTURE.md).
 
