@@ -1,6 +1,6 @@
 # How the nine roles work together
 
-[Dispatch loop](ORCHESTRATION.md) · [Method matrix](../methods/MATRIX.md) · [Question hierarchy](ESCALATION.md) · [Original flowchart](../HYBRID_QUANT_TEAM.md#orchestration) · [Decision rules](STRUCTURE_RULES.md)
+[Dispatch loop](ORCHESTRATION.md) · [Method matrix](../methods/MATRIX.md) · [Question hierarchy](ESCALATION.md) · [Original flowchart](../TEAM_GUIDE.md#orchestration) · [Decision rules](STRUCTURE_RULES.md)
 
 **Start with the decision you need.** For a new question, begin with the Research Director. For a failed run, find the first broken assumption, input or calculation and send it to its owner. For an unexpected paper result, reconcile the simulated state before interpreting the signal.
 
@@ -22,7 +22,7 @@ The main session performs the RD role and assigns one subagent per needed specia
 
 **RD** speaks directly with the user, manages handoffs and checks receipts. **PRA** presents evidence. The **PA** activity below remains with Development and Portfolio.
 
-The other symbols in the chart are the user (**U**), the hypothesis and baseline (**H**), experiments and backtests (**BT**), portfolio comparison after costs (**PC**), the frozen paper run (**PT**), reconciliation and performance attribution (**PA**), and the [shared knowledge base](../HYBRID_QUANT_TEAM.md#shared-research-knowledge-base) (**KB**). These are not extra staff.
+The other symbols in the chart are the user (**U**), the hypothesis and baseline (**H**), experiments and backtests (**BT**), portfolio comparison after costs (**PC**), the frozen paper run (**PT**), reconciliation and performance attribution (**PA**), and the [shared knowledge base](../TEAM_GUIDE.md#shared-research-knowledge-base) (**KB**). These are not extra staff.
 
 ## How a handoff works
 
@@ -39,7 +39,7 @@ A receipt carries evidence to the next owner. Use the [versioned handoff](../met
 
 ## Route map
 
-Each row corresponds to one connection in the [team diagram](../HYBRID_QUANT_TEAM.md#orchestration). The two-way RD and KB connection occupies one row. Dotted arrows represent monitoring or recording. The [self-learning design](../SELF_LEARNING_AGENT_ARCHITECTURE.md#1-where-learning-enters-the-workflow) describes the purpose of each KB route. RD records only released material in the mandatory [local store](../SELF_LEARNING_AGENT_ARCHITECTURE.md#using-the-local-store). Storage cannot grant approval.
+Each row corresponds to one connection in the [team diagram](../TEAM_GUIDE.md#orchestration). The two-way RD and KB connection occupies one row. Dotted arrows represent monitoring or recording. The [memory architecture](../MEMORY_ARCHITECTURE.md#1-where-learning-enters-the-workflow) describes the purpose of each KB route. RD records only released material in the mandatory [local store](../MEMORY_ARCHITECTURE.md#using-the-local-store). Storage cannot grant approval.
 
 ### Discovery and experiment design
 

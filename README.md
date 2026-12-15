@@ -1,6 +1,6 @@
 # Autodidactic Quant
 
-Autodidactic Quant is a Python toolkit and operating guide for systematic research. It helps a small research team frame quant questions, check data and timing, design and validate experiments, simulate markets, assess portfolio risk, and retain reviewed research history. Its tooling supports research and paper operations only; it does not route live orders or grant trading authority.
+Autodidactic Quant is a Python toolkit and operating guide for systematic research. It helps a small research team frame quant questions, check data and timing, design and validate experiments, simulate markets, assess portfolio risk, and retain reviewed research history. It supports research and paper trading; live trading is outside its scope.
 
 ## Research workflow
 
@@ -33,33 +33,36 @@ flowchart TD
     PAPER --> RD
 ```
 
-Independent checks, current evidence and owner decisions are required at each handoff. A plan or calculation alone does not authorize paper activity.
+Each handoff uses independent checks, current evidence and an owner decision.
 
 ## Research memory
 
-The private memory system keeps current task state separate from study history and reviewed reusable knowledge. RD retrieves the relevant context and restrictions before work, then records released decisions and receipts. Potential lessons are independently reviewed before reuse; withdrawals invalidate dependent material. Memory is not an authority system and does not replace custody records.
+The private memory system keeps current task state separate from study history and reviewed reusable knowledge. RD retrieves the relevant context and restrictions before work, then records released decisions and receipts. Potential lessons are independently reviewed before reuse; withdrawals invalidate dependent material. Custody records govern paper-book authority.
 
 ```mermaid
 flowchart TD
-    RD[Research Director] -->|Resume task and retrieve scoped context, holds and exposure| W[Working checkpoint]
-    W --> TASK[Research and review]
-    TASK -->|Released decision, attempt or correction| E[Episodic study record]
-    E -->|Update| W
-    E --> Q{Reusable lesson?}
-    Q -->|No| HISTORY[Keep as study history]
-    Q -->|Yes| REVIEW[Independent review]
-    REVIEW -->|Pending or rejected| HISTORY
-    REVIEW -->|Verified finding| S[Semantic knowledge]
-    REVIEW -->|Verified method| P[Procedural knowledge]
-    S --> RETRIEVE[Scoped retrieval for a future task]
-    P --> RETRIEVE
-    HISTORY -->|On authorized history request| RETRIEVE
-    RETRIEVE --> RD
-    WITHDRAW[Correction or withdrawal] --> INVALIDATE[Trace and invalidate dependent material]
-    INVALIDATE --> E
+    accTitle: How the team learns from shared study records
+    accDescr: Checkpoint working state and record released events. Independently reviewed findings and procedures can return to the next assignment. Withdrawal removes dependent material from reuse.
+    A[Nine-role research team] --> W[Working memory]
+    W --> E[Record a permitted event]
+    E --> H[(Episodic memory)]
+    H --> Q{Reusable insight?}
+    Q -->|No| K[Retain as research history]
+    Q -->|Yes| V{Independent review}
+    V -->|Rejected or pending| K
+    V -->|Verified finding| S[(Semantic memory)]
+    V -->|Verified method| P[(Procedural memory)]
+    P --> T[Reviewed checks and regression tests]
+    H -->|History on request| R[Selective retrieval]
+    S --> R
+    P --> R
+    R --> W
+    M[Corrections and maintenance] --> H
+    M --> S
+    M --> P
 ```
 
-Use one private store per authorized sharing group. Keep memory databases, study artifacts, raw data, and protected evaluation results outside the repository. See the [Research Workflow](references/WORKFLOW.md) and [memory architecture](references/SELF_LEARNING_AGENT_ARCHITECTURE.md).
+Use one private store per authorized sharing group. Keep memory databases, study artifacts, raw data, and protected evaluation results outside the repository. See the [Research Workflow](references/WORKFLOW.md) and [memory architecture](references/MEMORY_ARCHITECTURE.md).
 
 ## How the project is split
 
@@ -67,7 +70,7 @@ Use one private store per authorized sharing group. Keep memory databases, study
 - **`references/roles/`** contains the role runbooks and team handoffs.
 - **`references/markets/`** contains market-specific assumptions and checks.
 - **`references/methods/`** contains shared research methods, clocks, sample standards, and tool selection.
-- **`SKILL.md`** connects the project to AI agents that support skill files. Keep it together with `scripts/` and `references/`; host-specific skill installation differs.
+- **`SKILL.md`** connects the project to AI agents that support skill files; `scripts/` and `references/` support standalone use.
 
 ## Roles
 
@@ -83,7 +86,7 @@ Use one private store per authorized sharing group. Keep memory databases, study
 | **RM — Risk Manager** | Exposure, limits, stress, clearance, and pause authority |
 | **PRA — Performance & Reporting Analyst** | Audience-cleared reports, charts, and coverage gaps |
 
-RD is the coordinating role. Specialist roles own their decisions and acceptance checks; consult [role interactions](references/roles/INTERACTIONS.md) and [orchestration](references/roles/ORCHESTRATION.md).
+RD is the coordinating role. Specialist roles own their decisions and acceptance checks; consult the [team guide](references/TEAM_GUIDE.md), [role interactions](references/roles/INTERACTIONS.md) and [orchestration](references/roles/ORCHESTRATION.md).
 
 ## Market split
 

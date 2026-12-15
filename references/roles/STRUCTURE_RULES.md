@@ -1,6 +1,6 @@
 # Rules for the hybrid research team
 
-[Question hierarchy](ESCALATION.md) · [Team diagram](../HYBRID_QUANT_TEAM.md#orchestration) · [Role directory and handoffs](INTERACTIONS.md)
+[Question hierarchy](ESCALATION.md) · [Team diagram](../TEAM_GUIDE.md#orchestration) · [Role directory and handoffs](INTERACTIONS.md)
 
 These are operating rules for one person's quantitative research lab. The [Research Director](ORCHESTRATION.md) is the main session and assigns one subagent per needed specialist. The rules describe responsibilities and evidence standards. They cannot enforce software permissions, confer independence or authorise real orders.
 

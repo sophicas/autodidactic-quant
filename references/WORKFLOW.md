@@ -1,6 +1,6 @@
 # Mandatory research memory
 
-[Dispatch](roles/ORCHESTRATION.md) · [Store and review commands](SELF_LEARNING_AGENT_ARCHITECTURE.md#using-the-local-store) · [Desk authority](roles/STRUCTURE_RULES.md#paper-custody)
+[Dispatch](roles/ORCHESTRATION.md) · [Store and review commands](MEMORY_ARCHITECTURE.md#using-the-local-store) · [Desk authority](roles/STRUCTURE_RULES.md#paper-custody)
 
 The main Codex session acts as Research Director (RD) and owns setup, retrieval and ingestion. Use role `RD` and the Director’s stable actor ID for coordination, direction and delivery. Record each specialist’s own role and actor for their decisions. Never ask the user to maintain a parallel notebook. This applies to planning, investigation, validation, allocation, reporting, corrections and paper operations. Repository maintenance, help, list and describe need no study. Emergency containment always precedes bookkeeping.
 
@@ -38,7 +38,7 @@ python -m scripts.workflow begin
 python -m scripts.workflow context
 ```
 
-**Begin before dispatch.** The command retrieves checkpoints, active holds, exposure notices, accepted guidance and relevant study events. It opens a first event and checkpoint or returns the existing task without resetting it. Read the response, including unchanged restrictions on an empty search. If truncated, follow up with focused [recall](SELF_LEARNING_AGENT_ARCHITECTURE.md#using-the-local-store). A missing result cannot establish freshness. Check the actual mandate, dated versions and release permissions. Send only the relevant authorised slice to the worker.
+**Begin before dispatch.** The command retrieves checkpoints, active holds, exposure notices, accepted guidance and relevant study events. It opens a first event and checkpoint or returns the existing task without resetting it. Read the response, including unchanged restrictions on an empty search. If truncated, follow up with focused [recall](MEMORY_ARCHITECTURE.md#using-the-local-store). A missing result cannot establish freshness. Check the actual mandate, dated versions and release permissions. Send only the relevant authorised slice to the worker.
 
 ## Run and receive
 
@@ -71,7 +71,7 @@ Each dispatch independently refreshes context before computation and checks it a
 ```
 
 - `parents` lists additional evidence. The current task chain and profile parents are linked automatically. Event IDs must be unique across the store. `outcome` is a short identifier. Include the actual scope, comparison, uncertainty, exclusions, objections and limitations in the released summary or the referenced record. Keep the original decision time with the source.
-- Optional `hold` and `exposure` fields mirror cleared restrictions and survive evidence withdrawal. Optional `lesson` proposes guidance. Adding a verified `check` ID proposes a procedure. Both require independent review through the existing [pending and review flow](SELF_LEARNING_AGENT_ARCHITECTURE.md#record-fields). Self-review leaves the proposal pending. The tool does not invent decisions, lift controls or publish unreviewed knowledge.
+- Optional `hold` and `exposure` fields mirror cleared restrictions and survive evidence withdrawal. Optional `lesson` proposes guidance. Adding a verified `check` ID proposes a procedure. Both require independent review through the existing [pending and review flow](MEMORY_ARCHITECTURE.md#record-fields). Self-review leaves the proposal pending. The tool does not invent decisions, lift controls or publish unreviewed knowledge.
 - The command returns committed IDs and fresh context. Verify the receipt before advancing. For the next task use the event ID as a parent. At closeout record the final disposition and any actual PRA delivery or failure, then verify the final checkpoint, remaining allowance, controls and pending lessons. Record a released blocker when a route stops early.
 - On a stale token, interrupted commit or failed output, use `context` and `history` first. Reconcile the original attempt before retrying. Do not spend another trial to repair a write. For a withdrawn head follow [withdrawal handling](roles/ORCHESTRATION.md#research-memory), then supply `repair` equal to its withdrawal ID with valid replacement parents. Never carry a revoked dependency into the repair.
 

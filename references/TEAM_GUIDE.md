@@ -158,7 +158,7 @@ If two roles disagree, save both interpretations and the smallest test that coul
 
 ## Shared research knowledge base
 
-The [four kinds of memory](SELF_LEARNING_AGENT_ARCHITECTURE.md#four-kinds-of-memory) connect task checkpoints, recorded events, reviewed findings and procedures. Use the [local store](SELF_LEARNING_AGENT_ARCHITECTURE.md#using-the-local-store) only for material cleared to share.
+The [four kinds of memory](MEMORY_ARCHITECTURE.md#four-kinds-of-memory) connect task checkpoints, recorded events, reviewed findings and procedures. Use the [local store](MEMORY_ARCHITECTURE.md#using-the-local-store) only for material cleared to share.
 
 ## Where automation helps
 

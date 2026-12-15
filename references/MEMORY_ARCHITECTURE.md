@@ -1,6 +1,6 @@
 # Self-learning architecture for the Hybrid Quant Team
 
-[Team workflow](HYBRID_QUANT_TEAM.md#orchestration) · [Timing](#when-memory-changes) · [Retrieval](#how-much-to-load) · [Reuse by role](#3-what-each-role-can-reuse) · [Review a lesson](#from-a-recurring-problem-to-a-check) · [Corrections](#6-correct-the-record-and-recover-safely) · [Local store](#using-the-local-store)
+[Team workflow](TEAM_GUIDE.md#orchestration) · [Timing](#when-memory-changes) · [Retrieval](#how-much-to-load) · [Reuse by role](#3-what-each-role-can-reuse) · [Review a lesson](#from-a-recurring-problem-to-a-check) · [Corrections](#6-correct-the-record-and-recover-safely) · [Local store](#using-the-local-store)
 
 **Working, episodic, semantic and procedural memory · Paper only**
 
@@ -46,7 +46,7 @@ flowchart TD
 
 The main session acts as Research Director (RD), assigns one subagent per needed specialist and follows the [dispatch loop](roles/ORCHESTRATION.md#dispatch-loop) for the [shortest valid route](roles/ORCHESTRATION.md#choose-the-shortest-route). RD decides whether earlier work answers a new question. An existing assignment or correction resumes at the first affected owner. A paper incident goes straight to Development, Risk and Portfolio.
 
-These are the seven connections involving KB in the [original flowchart](HYBRID_QUANT_TEAM.md#orchestration). The diagram omits the rest of the team for clarity. Dotted arrows preserve evidence while work proceeds. Solid arrows capture a decision or connect RD to prior work.
+These are the seven connections involving KB in the [original flowchart](TEAM_GUIDE.md#orchestration). The diagram omits the rest of the team for clarity. Dotted arrows preserve evidence while work proceeds. Solid arrows capture a decision or connect RD to prior work.
 
 ```mermaid
 flowchart LR
